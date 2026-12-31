@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mie Ayam Jalanan: Menuju Umroh</title>
+<style>
+  :root {
+    --bg: #111827;
+    --phone-bg: #fff7ed;
+    --cart-blue: #0284c7;
+    --gold: #eab308;
+    --green: #16a34a;
+    --red: #dc2626;
+    --ink: #1f2937;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; min-height: 100dvh; background: var(--bg);
+    display: grid; place-items: center; font-family: system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+  }
+  .app {
+    width: 100%; max-width: 430px; min-height: 100dvh; background: var(--phone-bg);
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45); overflow: hidden;
+  }
+  @media (min-width: 460px) {
+    .app { min-height: 760px; max-height: 92dvh; border-radius: 28px; border: 6px solid #1f2937; }
+  }
+  header {
+    background: var(--cart-blue); color: #fff; padding: 14px 16px;
+  }
+  .top-row { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: .95rem; }
+  .milestone-wrap { margin-top: 8px; }
+  .milestone-label { display: flex; justify-content: space-between; font-size: .78rem; opacity: .95; margin-bottom: 4px; }
+  .bar-bg { height: 10px; background: rgba(255,255,255,.28); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; background: var(--gold); transition: width .25s ease; }
+
+  main { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: #fff; border: 2px solid #fed7aa; border-radius: 18px; padding: 14px;
+  }
+  .customer-row { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 54px; height: 54px; border-radius: 16px; background: #ffedd5;
+    display: grid; place-items: center; font-size: 1.8rem; flex-shrink: 0;
+  }
+  .order-title { font-weight: 800; font-size: 1rem; }
+  .order-sub { font-size: .82rem; color: #6b7280; margin-top: 2px; }
+
+  .meter-box { margin-top: 6px; }
+  .meter-track {
+    position: relative; height: 34px; background: #e5e7eb; border-radius: 12px;
+    overflow: hidden; border: 2px solid #374151;
+  }
+  .zone-green {
+    position: absolute; top: 0; bottom: 0; left: 58%; width: 20%;
+    background: rgba(22, 163, 74, .35); border-left: 2px solid var(--green); border-right: 2px solid var(--green);
+  }
+  .needle {
+    position: absolute; top: 0; bottom: 0; width: 0%; background: linear-gradient(90deg, #f59e0b, #ef4444);
+  }
+  .meter-hint { font-size: .78rem; color: #4b5563; margin-top: 6px; text-align: center; }
+
+  .btn-main {
+    width: 100%; border: 0; border-radius: 16px; padding: 15px;
+    font-size: 1.05rem; font-weight: 800; color: #fff; background: var(--green);
+    cursor: pointer; box-shadow: 0 5px 0 #14532d;
+  }
+  .btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 #14532d; }
+  .btn-main:disabled { background: #9ca3af; box-shadow: none; cursor: not-allowed; }
+
+  .upgrades { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .upg-btn {
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 9px 10px;
+    text-align: left; cursor: pointer; font-size: .78rem;
+  }
+  .upg-btn strong { display: block; font-size: .84rem; color: var(--ink); }
+  .upg-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  .log { font-size: .82rem; color: #374151; background: #fef3c7; padding: 10px 12px; border-radius: 12px; min-height: 40px; }
+  footer { padding: 10px 16px 14px; text-align: center; font-size: .75rem; color: #6b7280; }
+  .win-banner {
+    background: #dcfce7; border: 2px solid var(--green); color: #14532d;
+    padding: 12px; border-radius: 14px; font-weight: 800; text-align: center; display: none;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="top-row">
+      <span>🍜 Mie Ayam Bang Udin</span>
+      <span id="saldo">Rp 0</span>
+    </div>
+    <div class="milestone-wrap">
+      <div class="milestone-label">
+        <span>Target Umroh</span>
+        <span id="pct">0% (Rp 30.000.000)</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="milestone-bar"></div></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="win-banner" id="win-banner">
+      🕋 ALHAMDULILLAH! Tabungan Umroh tercapai! Siap berangkat ke Tanah Suci.
+    </div>
+
+    <div class="card">
+      <div class="customer-row">
+        <div class="avatar" id="cust-avatar">🧑🏻</div>
+        <div>
+          <div class="order-title" id="cust-name">Menunggu pelanggan...</div>
+          <div class="order-sub" id="cust-order">Tekan tombol di bawah untuk mulai merebus mie.</div>
+        </div>
+      </div>
+
+      <div class="meter-box">
+        <div class="meter-track">
+          <div class="zone-green" title="Kematangan Pas"></div>
+          <div class="needle" id="needle"></div>
+        </div>
+        <div class="meter-hint">Sentuh / klik <strong>ANGKAT MIE</strong> tepat di zona hijau!</div>
+      </div>
+    </div>
+
+    <button class="btn-main" id="action-btn" onclick="handleAction()">MULAI REBUS MIE</button>
+
+    <div class="upgrades">
+      <button class="upg-btn" id="upg-pan" onclick="buyUpgrade('pan')">
+        <strong>Kompor & Panci</strong>
+        <span id="pan-info">Lv.1 • +Rp 150k/porsi (Rp 1.5jt)</span>
+      </button>
+      <button class="upg-btn" id="upg-tip" onclick="buyUpgrade('tip')">
+        <strong>Kuah & Bakso</strong>
+        <span id="tip-info">Lv.1 • Bonus tip (Rp 2jt)</span>
+      </button>
+    </div>
+
+    <div class="log" id="log">Gerobak siap di pinggir jalan. Pelanggan pertama segera datang.</div>
+  </main>
+
+  <footer>Format 9:16 • Simpan sebagai <code>mie-ayam-umroh.html</code> lalu buka di browser</footer>
+</div>
+
+<script>
+  const TARGET = 30000000;
+  const CUSTOMERS = [
+    { name: 'Bu RT', avatar: '👩🏻‍🦱', note: 'Minta mie kenyal, pangsitnya banyak.' },
+    { name: 'Mas Ojol', avatar: '🛵', note: 'Istirahat narik, butuh cepat.' },
+    { name: 'Mbak Kantoran', avatar: '👩🏼‍💼', note: 'Pedes sedang, pakai ceker.' },
+    { name: 'Pak Satpam', avatar: '🧔🏽', note: 'Porsi jumbo, kuah panas.' }
+  ];
+
+  let saldo = 0;
+  let panLv = 1, panCost = 1500000;
+  let tipLv = 1, tipCost = 2000000;
+
+  let state = 'idle'; // 'idle' | 'cooking'
+  let progress = 0;
+  let dir = 1;
+  let rafId = null;
+  let currentCust = CUSTOMERS[0];
+
+  function fmt(n) { return 'Rp ' + Math.round(n).toLocaleString('id-ID'); }
+
+  function pickCustomer() {
+    currentCust = CUSTOMERS[Math.floor(Math.random() * CUSTOMERS.length)];
+    document.getElementById('cust-avatar').textContent = currentCust.avatar;
+    document.getElementById('cust-name').textContent = currentCust.name;
+    document.getElementById('cust-order').textContent = currentCust.note;
+  }
+
+  function renderHUD() {
+    document.getElementById('saldo').textContent = fmt(saldo);
+    const pct = Math.min(100, (saldo / TARGET) * 100);
+    document.getElementById('milestone-bar').style.width = pct + '%';
+    document.getElementById('pct').textContent = `${pct.toFixed(1)}% (${fmt(TARGET)})`;
+
+    const panBtn = document.getElementById('upg-pan');
+    const tipBtn = document.getElementById('upg-tip');
+    document.getElementById('pan-info').textContent = `Lv.${panLv} • +${fmt(150000 * panLv)} (${fmt(panCost)})`;
+    document.getElementById('tip-info').textContent = `Lv.${tipLv} • +${tipLv * 15}% tip (${fmt(tipCost)})`;
+    panBtn.disabled = saldo < panCost;
+    tipBtn.disabled = saldo < tipCost;
+
+    if (saldo >= TARGET) {
+      document.getElementById('win-banner').style.display = 'block';
+    }
+  }
+
+  function loop() {
+    const speed = 1.15 + panLv * 0.12;
+    progress += dir * speed;
+    if (progress >= 100) { progress = 100; dir = -1; }
+    if (progress <= 0) { progress = 0; dir = 1; }
+    document.getElementById('needle').style.width = progress + '%';
+    if (state === 'cooking') rafId = requestAnimationFrame(loop);
+  }
+
+  function handleAction() {
+    const btn = document.getElementById('action-btn');
+    if (state === 'idle') {
+      state = 'cooking';
+      progress = 0;
+      dir = 1;
+      btn.textContent = 'ANGKAT MIE!';
+      btn.style.background = '#dc2626';
+      btn.style.boxShadow = '0 5px 0 #7f1d1d';
+      rafId = requestAnimationFrame(loop);
+    } else {
+      cancelAnimationFrame(rafId);
+      state = 'idle';
+      const inGreen = progress >= 58 && progress <= 78;
+      const base = 350000 + panLv * 250000;
+      const tipMult = 1 + (tipLv - 1) * 0.15;
+
+      let earned = 0;
+      if (inGreen) {
+        earned = base * 1.6 * tipMult;
+        document.getElementById('log').textContent = `Pas banget! ${currentCust.name} puas, dapat ${fmt(earned)}.`;
+      } else {
+        earned = base * 0.55;
+        const status = progress < 58 ? 'kurang matang' : 'kelembekan';
+        document.getElementById('log').textContent = `Mie ${status} (${Math.round(progress)}%). Dapat ${fmt(earned)} aja.`;
+      }
+      saldo += earned;
+      pickCustomer();
+      renderHUD();
+
+      btn.textContent = 'MULAI REBUS MIE';
+      btn.style.background = '#16a34a';
+      btn.style.boxShadow = '0 5px 0 #14532d';
+    }
+  }
+
+  function buyUpgrade(type) {
+    if (type === 'pan' && saldo >= panCost) {
+      saldo -= panCost; panLv++; panCost = Math.round(panCost * 1.65);
+      document.getElementById('log').textContent = `Upgrade kompor ke Lv.${panLv}!`;
+    } else if (type === 'tip' && saldo >= tipCost) {
+      saldo -= tipCost; tipLv++; tipCost = Math.round(tipCost * 1.7);
+      document.getElementById('log').textContent = `Resep kuah & bakso naik ke Lv.${tipLv}!`;
+    }
+    renderHUD();
+  }
+
+  pickCustomer();
+  renderHUD();
+</script>
+</body>
+</html>
